@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>護理與人生職涯規劃｜耕莘五專護理科 2024–2033</title>
+  <title>護理與人生職涯規劃｜五專護理科至海外護理師藍圖 (2024–2033)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,24 +54,24 @@
 <body class="font-sans antialiased min-h-screen">
 <div id="app" v-cloak class="pb-16">
 
-  <!-- 頂部重要提醒橫幅（強制顯眼標註） -->
+  <!-- 頂部重要提醒橫幅 -->
   <div class="bg-amber-50 border-b border-amber-200 text-amber-950 px-4 py-2.5 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2">
-      <span class="font-bold shrink-0 text-amber-700">⚠️ 重要提醒：</span>
+      <span class="font-bold shrink-0 text-amber-700">⚠️ 法規與簡章提醒：</span>
       <p class="leading-relaxed font-medium">
-        實際時程、資格條件與採認標準需依當年度校內公告、教育部及各國主管機關官方簡章為準
+        實際時程、申請資格、學分／成績採認標準與各國護理執照／英檢門檻，皆需依當年度校內公告、教育部及各國主管機關官方最新簡章為準。
       </p>
     </div>
   </div>
 
-  <!-- 唯讀鎖定模式提示條 -->
+  <!-- 唯讀檢視模式提示條 -->
   <div v-if="isLockedViewer" class="bg-teal-800 text-white px-4 py-2 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="px-2.5 py-0.5 rounded-full bg-teal-600 font-semibold">👩‍👧 唯讀檢視模式</span>
-        <span>透過分享或檢視連結瀏覽目前規劃快照，所有項目皆已鎖定（無法編輯、不寫入雲端）。</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-teal-600 font-semibold">👁️ 唯讀檢視模式</span>
+        <span>目前以唯讀連結檢視職涯規劃快照，所有項目皆已鎖定（無法編輯，亦不會寫入雲端）。</span>
       </div>
-      <span class="text-teal-200 text-xs">唯讀模式</span>
+      <span class="text-teal-200 text-xs">Read-Only</span>
     </div>
   </div>
 
@@ -86,18 +86,17 @@
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">護理與人生職涯規劃</h1>
             <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
-              耕莘護專 113 級｜現專三・學生會會長
+              耕莘護專護理科 113 級｜階段性職涯藍圖
             </span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">
-            2024–2033 五專護理科 → 二技與臨床歷練 → 澳洲／美國海外護理師
+            2024–2033 五專護理科 → 二技升學與臨床歷練 → 澳洲／美國海外護理師職涯路徑
           </p>
         </div>
       </div>
 
-      <!-- 模式切換、Google 登入與操作按鈕列 -->
+      <!-- 帳號同步、檢視模式與匯出操作 -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Google 帳號與雲端同步狀態 -->
         <template v-if="!isLockedViewer">
           <div v-if="currentUser" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
             <span class="font-semibold truncate max-w-[160px]">☁️ {{ currentUser.displayName || currentUser.email }}</span>
@@ -118,21 +117,21 @@
           </button>
         </template>
 
-        <!-- 非鎖定分享連結時，可手動切換編輯模式與媽媽唯讀預覽 -->
+        <!-- 非唯讀分享連結時，可切換編輯與唯讀預覽 -->
         <div v-if="!isLockedViewer" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
           <button
             @click="viewMode = 'edit'"
             :class="viewMode === 'edit' ? 'bg-white text-teal-700 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-800'"
             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm transition"
           >
-            ✏️ 我的編輯模式
+            ✏️ 編輯模式
           </button>
           <button
             @click="viewMode = 'mom'"
             :class="viewMode === 'mom' ? 'bg-white text-teal-700 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-800'"
             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm transition"
           >
-            👩‍👧 媽媽唯讀預覽
+            👁️ 唯讀預覽
           </button>
         </div>
 
@@ -140,7 +139,7 @@
           @click="copySummaryForMom"
           class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5"
         >
-          📋 一鍵複製規劃摘要給媽媽
+          📋 複製規劃摘要
         </button>
 
         <button
@@ -148,14 +147,14 @@
           @click="generateMomLink"
           class="px-3 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs sm:text-sm font-medium transition"
         >
-          🔗 產生媽媽唯讀連結
+          🔗 產生唯讀連結
         </button>
 
         <button
           @click="exportICS"
           class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition"
         >
-          📅 匯出 .ics 行事曆
+          📅 匯出 .ics
         </button>
       </div>
     </div>
@@ -163,38 +162,37 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-    <!-- 基本背景與模擬日期測試區 -->
+    <!-- 基本背景與基準日期設定 -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- 背景與英文目標摘要 -->
       <div class="lg:col-span-8 card p-5 bg-gradient-to-br from-white to-teal-50/40">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-sm font-bold text-teal-800 tracking-wide">📌 基本背景與時程基準</h2>
-          <span class="text-xs text-slate-500">基準現況：115 學年度專三（2026 年 12 月）｜預計 117 學年度（2029）畢業</span>
+          <h2 class="text-sm font-bold text-teal-800 tracking-wide">📌 學涯基準與職涯目標摘要</h2>
+          <span class="text-xs text-slate-500">基準學期：115 學年度專三（2026 年 12 月）｜預計 117 學年度（2029）畢業</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
           <div class="p-3 rounded-xl bg-white border border-teal-100">
-            <div class="text-xs text-slate-500">學籍與職務</div>
+            <div class="text-xs text-slate-500">學制與現況</div>
             <div class="font-semibold text-slate-800 mt-0.5">耕莘護專護理科 113 級</div>
-            <div class="text-xs text-teal-700 mt-1">現專三（2026/12）｜現任學生會會長</div>
+            <div class="text-xs text-teal-700 mt-1">五專修業歷程・校內公共事務與領導歷練</div>
           </div>
           <div class="p-3 rounded-xl bg-white border border-teal-100">
-            <div class="text-xs text-slate-500">全民英檢中高級（GEPT B2）</div>
-            <div class="font-semibold text-slate-800 mt-0.5">2025（專二）已考取</div>
-            <div class="text-xs text-amber-700 mt-1">證書永久有效・補發限 2 年・留存正本</div>
+            <div class="text-xs text-slate-500">英語檢定現況（GEPT B2）</div>
+            <div class="font-semibold text-slate-800 mt-0.5">2025（專二）通過中高級</div>
+            <div class="text-xs text-amber-700 mt-1">證書永久有效・補發限 2 年・正本妥存</div>
           </div>
           <div class="p-3 rounded-xl bg-white border border-teal-100">
-            <div class="text-xs text-slate-500">英文補習與海外護理目標</div>
-            <div class="font-semibold text-slate-800 mt-0.5">澳洲／美國海外護理師</div>
+            <div class="text-xs text-slate-500">進修與海外職涯方向</div>
+            <div class="font-semibold text-slate-800 mt-0.5">二技升學 → 澳洲／美國 RN</div>
             <div class="text-xs text-cyan-700 mt-1">TOEIC 階段檢核 → IELTS/OET/TOEFL/PTE</div>
           </div>
         </div>
       </div>
 
-      <!-- 模擬日期測試與備份卡 -->
+      <!-- 基準日期與備份工具 -->
       <div class="lg:col-span-4 card p-5 flex flex-col justify-between gap-3">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-600">🕒 模擬日期測試（提前 60 天比對）</span>
+            <span class="text-xs font-bold text-slate-600">🕒 基準日期設定（提前 60 天預警）</span>
             <button @click="resetSimDate" class="text-xs text-teal-600 hover:underline">重設 2026-12-15</button>
           </div>
           <input
@@ -207,23 +205,23 @@
               @click="simDate = '2027-09-28'"
               class="text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 font-medium"
             >
-              一鍵測試 2027-09-28
+              情境日期：2027-09-28
             </button>
             <button
               @click="simDate = '2028-08-20'"
               class="text-xs px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 hover:bg-cyan-100 border border-cyan-200 font-medium"
             >
-              一鍵測試 2028-08-20
+              情境日期：2028-08-20
             </button>
           </div>
         </div>
 
         <div v-if="!isReadOnly" class="pt-2 border-t border-slate-100 flex items-center gap-2">
           <button @click="exportJSON" class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
-            💾 匯出 JSON 備份
+            💾 匯出 JSON
           </button>
           <label class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium text-center cursor-pointer transition">
-            📂 匯入 JSON 備份
+            📂 匯入 JSON
             <input type="file" accept=".json" class="hidden" @change="importJSON" />
           </label>
         </div>
@@ -235,13 +233,13 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <span class="text-lg">🔔</span>
-          <h2 class="font-bold text-slate-800 text-base">提前 60 天智慧提醒看板</h2>
+          <h2 class="font-bold text-slate-800 text-base">提前 60 天關鍵里程碑提醒</h2>
           <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold"
                 :class="upcomingAlerts.length ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'">
-            {{ upcomingAlerts.length ? `有 ${upcomingAlerts.length} 項進入 60 天準備期` : '目前無 60 天內迫近項目' }}
+            {{ upcomingAlerts.length ? `${upcomingAlerts.length} 項進入 60 天準備期` : '目前無 60 天內迫近項目' }}
           </span>
         </div>
-        <span class="text-xs text-slate-500">目前比對日期：{{ simDate }}</span>
+        <span class="text-xs text-slate-500">比對基準日：{{ simDate }}</span>
       </div>
 
       <div v-if="upcomingAlerts.length" class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -249,7 +247,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
-                {{ item.daysLeft < 0 ? `已過目標日 ${Math.abs(item.daysLeft)} 天` : `距離目標日剩 ${item.daysLeft} 天` }}
+                {{ item.daysLeft < 0 ? `已過目標日 ${Math.abs(item.daysLeft)} 天` : `距目標日 ${item.daysLeft} 天` }}
               </span>
               <h3 class="font-bold text-slate-800 mt-1.5">{{ item.title }}</h3>
               <p class="text-xs text-slate-500 mt-0.5">
@@ -259,13 +257,13 @@
             <span class="text-xs px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0">{{ phaseLabel(item.phase) }}</span>
           </div>
           <div class="mt-3 p-2.5 rounded-lg bg-amber-50/80 text-xs text-amber-950 leading-relaxed">
-            <strong>📌 應備書面資料／成績／英檢確認事項：</strong>{{ item.prepChecklist || item.description }}
+            <strong>📌 應備書面資料／成績／檢定檢核：</strong>{{ item.prepChecklist || item.description }}
           </div>
         </div>
       </div>
 
       <div v-else class="text-sm text-slate-600">
-        在 <strong>{{ simDate }}</strong> 往後 60 天內沒有未完成且已啟用提前 60 天提醒的目標。可點擊上方「<strong>一鍵測試 2027-09-28</strong>」或「<strong>一鍵測試 2028-08-20</strong>」檢視自動提醒效果。
+        在 <strong>{{ simDate }}</strong> 往後 60 天內沒有未完成且啟用 60 天提醒的目標。可切換上方「<strong>情境日期：2027-09-28</strong>」或「<strong>情境日期：2028-08-20</strong>」檢視預警動態。
       </div>
     </section>
 
@@ -289,7 +287,7 @@
         <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm">
           <button
             v-for="sub in [
-              {id:'list', label:'📋 短／中／長期清單'},
+              {id:'list', label:'📋 短／中／長期階段清單'},
               {id:'yearly', label:'🗓️ 年度總覽 (2024–2033)'},
               {id:'calendar', label:'📆 月份行事曆'}
             ]"
@@ -347,7 +345,7 @@
                         {{ goal.title }}
                       </h4>
                       <span class="text-xs px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200 font-medium">
-                        📅 截止／目標：{{ goal.date }}
+                        📅 目標／截止：{{ goal.date }}
                       </span>
                       <span v-if="goal.remind60 && !goal.completed" class="text-xs px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
                         🔔 提前 60 天起跑：{{ getPrepStartDate(goal.date) }}
@@ -355,7 +353,7 @@
                     </div>
                     <p class="text-sm text-slate-600 mt-1 leading-relaxed">{{ goal.description }}</p>
                     <p v-if="goal.prepChecklist" class="text-xs text-teal-900 bg-teal-50/80 px-3 py-2 rounded-lg mt-2">
-                      <strong>準備事項：</strong>{{ goal.prepChecklist }}
+                      <strong>準備重點：</strong>{{ goal.prepChecklist }}
                     </p>
 
                     <div v-if="goal.subtasks && goal.subtasks.length" class="mt-3 space-y-1.5 pl-1">
@@ -429,7 +427,7 @@
             <button @click="shiftMonth(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-medium">下月 ▶</button>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-rose-200 border border-rose-400 inline-block"></span> 截止／目標日</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-rose-200 border border-rose-400 inline-block"></span> 目標／截止日</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-200 border border-amber-400 inline-block"></span> 提前 60 天起跑日</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-teal-100 border border-teal-300 inline-block"></span> 60 天準備期</span>
           </div>
@@ -454,7 +452,7 @@
               <span class="text-xs font-bold" :class="cell.dateStr === simDate ? 'text-cyan-700' : 'text-slate-700'">{{ cell.day }}</span>
               <span v-if="cell.dateStr === simDate" class="text-xs px-1.5 rounded bg-cyan-600 text-white">基準</span>
             </div>
-            <div v-for="ev in cell.deadlines" :key="'d'+ev.id" class="text-xs px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold truncate" :title="'截止日：' + ev.title">
+            <div v-for="ev in cell.deadlines" :key="'d'+ev.id" class="text-xs px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold truncate" :title="'目標日：' + ev.title">
               🎯 {{ ev.title }}
             </div>
             <div v-for="ev in cell.prepStarts" :key="'p'+ev.id" class="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-medium truncate" :title="'提前60天起跑：' + ev.title">
@@ -471,7 +469,7 @@
         <div class="space-y-1">
           <div class="font-bold text-cyan-900">📊 10 學期歷年成績追蹤（113上 專一上 ～ 117下 專五下）</div>
           <p class="text-xs leading-relaxed text-cyan-900">
-            所有 10 個學期預設皆為空值（不填入假分數）。系統僅針對「已輸入的實際分數」計算歷年總平均與 80 分達標狀態（已達標 ≥80 / 需加強 <80 / 待輸入）；無實習學期留空即可。
+            系統依已輸入的實際成績計算歷年平均與 80 分達標狀態（已達標 ≥80／需加強 &lt;80／待輸入）；尚無成績或無實習之學期留空即可，不會自動補零。
           </p>
         </div>
         <button
@@ -485,7 +483,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="card p-4">
-          <div class="text-xs text-slate-500">學業成績歷年總平均（已輸入 {{ gradeStats.academic.count }} 學期）</div>
+          <div class="text-xs text-slate-500">學業成績歷年平均（已填 {{ gradeStats.academic.count }} 學期）</div>
           <div class="flex items-end justify-between mt-2">
             <span class="text-2xl font-bold text-slate-800">{{ gradeStats.academic.avg !== null ? gradeStats.academic.avg.toFixed(2) : '待輸入' }}</span>
             <span class="text-xs px-2.5 py-1 rounded-full font-semibold" :class="scoreBadgeClass(gradeStats.academic.avg)">
@@ -494,7 +492,7 @@
           </div>
         </div>
         <div class="card p-4">
-          <div class="text-xs text-slate-500">實習成績歷年總平均（已輸入 {{ gradeStats.practicum.count }} 學期）</div>
+          <div class="text-xs text-slate-500">實習成績歷年平均（已填 {{ gradeStats.practicum.count }} 學期）</div>
           <div class="flex items-end justify-between mt-2">
             <span class="text-2xl font-bold text-slate-800">{{ gradeStats.practicum.avg !== null ? gradeStats.practicum.avg.toFixed(2) : '待輸入' }}</span>
             <span class="text-xs px-2.5 py-1 rounded-full font-semibold" :class="scoreBadgeClass(gradeStats.practicum.avg)">
@@ -503,7 +501,7 @@
           </div>
         </div>
         <div class="card p-4">
-          <div class="text-xs text-slate-500">操行成績歷年總平均（已輸入 {{ gradeStats.conduct.count }} 學期）</div>
+          <div class="text-xs text-slate-500">操行成績歷年平均（已填 {{ gradeStats.conduct.count }} 學期）</div>
           <div class="flex items-end justify-between mt-2">
             <span class="text-2xl font-bold text-slate-800">{{ gradeStats.conduct.avg !== null ? gradeStats.conduct.avg.toFixed(2) : '待輸入' }}</span>
             <span class="text-xs px-2.5 py-1 rounded-full font-semibold" :class="scoreBadgeClass(gradeStats.conduct.avg)">
@@ -538,13 +536,13 @@
                       type="number" min="0" max="100" step="0.1"
                       :value="sem.academic ?? ''"
                       @input="updateGrade(sem, 'academic', $event.target.value)"
-                      placeholder="未填寫／未查到"
+                      placeholder="未填寫"
                       class="w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"
                     />
                   </template>
                   <template v-else>
                     <span :class="sem.academic === null ? 'text-slate-400 text-xs' : 'font-semibold text-slate-800'">
-                      {{ sem.academic === null ? '未填寫／未查到' : sem.academic }}
+                      {{ sem.academic === null ? '未填寫' : sem.academic }}
                     </span>
                   </template>
                 </td>
@@ -555,13 +553,13 @@
                       type="number" min="0" max="100" step="0.1"
                       :value="sem.practicum ?? ''"
                       @input="updateGrade(sem, 'practicum', $event.target.value)"
-                      placeholder="未填寫／未查到"
+                      placeholder="未填寫"
                       class="w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"
                     />
                   </template>
                   <template v-else>
                     <span :class="sem.practicum === null ? 'text-slate-400 text-xs' : 'font-semibold text-slate-800'">
-                      {{ sem.practicum === null ? '未填寫／未查到' : sem.practicum }}
+                      {{ sem.practicum === null ? '未填寫' : sem.practicum }}
                     </span>
                   </template>
                 </td>
@@ -572,13 +570,13 @@
                       type="number" min="0" max="100" step="0.1"
                       :value="sem.conduct ?? ''"
                       @input="updateGrade(sem, 'conduct', $event.target.value)"
-                      placeholder="未填寫／未查到"
+                      placeholder="未填寫"
                       class="w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"
                     />
                   </template>
                   <template v-else>
                     <span :class="sem.conduct === null ? 'text-slate-400 text-xs' : 'font-semibold text-slate-800'">
-                      {{ sem.conduct === null ? '未填寫／未查到' : sem.conduct }}
+                      {{ sem.conduct === null ? '未填寫' : sem.conduct }}
                     </span>
                   </template>
                 </td>
@@ -638,7 +636,7 @@
       </div>
 
       <div>
-        <h2 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">🌍 全民英檢 B2 與英文補習／海外檢定追蹤</h2>
+        <h2 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">🌍 全民英檢 B2 與英文進修／海外檢定追蹤</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div v-for="ex in data.englishExams" :key="ex.id" class="card p-5 space-y-3">
             <div class="flex items-start justify-between gap-2">
@@ -715,7 +713,7 @@
           <textarea v-model="editingGoal.description" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">提前 60 天準備事項（書面資料／成績／英檢確認）</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">提前 60 天準備事項（書面資料／成績／檢定檢核）</label>
           <textarea v-model="editingGoal.prepChecklist" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
         </div>
         <div>
@@ -724,7 +722,7 @@
         </div>
         <label class="flex items-center gap-2 text-xs text-slate-700 pt-1">
           <input type="checkbox" v-model="editingGoal.remind60" class="w-4 h-4 accent-teal-600" />
-          啟用提前 60 天智慧提醒與行事曆標示
+          啟用提前 60 天關鍵提醒與行事曆標示
         </label>
       </div>
 
@@ -747,23 +745,23 @@
         <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="font-semibold text-teal-900">下載空白 CSV 範本或上傳 .csv 檔</div>
-            <p class="text-xs text-teal-700 mt-0.5">空白欄位保持空白即可，系統不會自動補 0 分。</p>
+            <p class="text-xs text-teal-700 mt-0.5">空白欄位保持空白即可，系統不會自動補零。</p>
           </div>
           <div class="flex items-center gap-2">
             <button @click="downloadCSVTemplate" class="px-3 py-1.5 rounded-lg bg-white border border-teal-300 text-teal-800 text-xs font-semibold hover:bg-teal-50">
-              ⬇️ 下載空白 CSV 範本
+              ⬇️ 下載空白 CSV
             </button>
             <label class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 cursor-pointer">
-              📤 上傳 .csv 檔
+              📤 上傳 .csv
               <input type="file" accept=".csv,text/csv" class="hidden" @change="handleCSVUpload" />
             </label>
           </div>
         </div>
 
         <div>
-          <div class="font-semibold text-slate-800 mb-1">直接貼上 Excel 或純文字表格</div>
+          <div class="font-semibold text-slate-800 mb-1">直接貼上試算表或純文字表格</div>
           <p class="text-xs text-slate-500 mb-2">
-            欄位順序：<code>學期, 學業, 實習, 操行</code>（支援 Tab、逗號或空白分隔；無實習或未填寫留空或寫 <code>-</code>）。
+            欄位順序：<code>學期, 學業, 實習, 操行</code>（支援 Tab、逗號或空白分隔；無實習或未填寫留空或填 <code>-</code>）。
           </p>
           <textarea
             v-model="pasteGradeText"
@@ -781,20 +779,20 @@
     </div>
   </div>
 
-  <!-- ================= 彈窗：媽媽專屬唯讀連結 ================= -->
+  <!-- ================= 彈窗：唯讀分享連結 ================= -->
   <div v-if="showShareModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg text-slate-800">🔗 媽媽專屬唯讀檢視連結</h3>
+        <h3 class="font-bold text-lg text-slate-800">🔗 唯讀分享檢視連結</h3>
         <button @click="showShareModal = false" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        此連結以 URL 參數（<code>?role=viewer</code>）與壓縮狀態（<code>#share=...</code>）封裝目前規劃快照，開啟後自動鎖定唯讀模式，免登入、免密碼且無法編輯。
+        此連結以查詢參數（<code>?role=viewer</code>）與快照雜湊（<code>#share=...</code>）封裝目前規劃資料，開啟後自動鎖定唯讀模式，適合提供師長、評審或家人檢視，無法進行編輯。
       </p>
       <textarea readonly :value="generatedMomUrl" rows="4" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono break-all"></textarea>
       <div class="flex justify-end gap-2">
         <button @click="showShareModal = false" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">關閉</button>
-        <button @click="copyText(generatedMomUrl, '已複製媽媽專屬唯讀連結！')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">
+        <button @click="copyText(generatedMomUrl, '已複製唯讀分享連結！')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">
           📋 複製連結
         </button>
       </div>
@@ -823,18 +821,18 @@ function createDefaultData() {
         date: '2024-09-09',
         completed: true,
         remind60: false,
-        description: '2024 年 9 月（113 學年度專一）正式進入耕莘護專護理科就讀，開啟五專護理學習旅程。',
+        description: '2024 年 9 月（113 學年度專一）正式進入耕莘護專護理科就讀，展開五專護理專業訓練。',
         prepChecklist: '',
         subtasks: []
       },
       {
         id: 'g-done-2',
         phase: 'done',
-        title: '考取全民英檢中高級（GEPT B2）',
+        title: '通過全民英檢中高級（GEPT B2）',
         date: '2025-07-15',
         completed: true,
         remind60: false,
-        description: '專二（2025 年，114 學年度）考取全民英檢中高級（GEPT B2）。證書永久有效，但自費申請補發／加發成績單或證書有 2 年期限；各計畫或申請單位對成績採認年限與聽說讀寫要求不同，申請前需確認可用性並妥善保存正本。',
+        description: '專二（2025 年，114 學年度）通過全民英檢中高級（GEPT B2）。證書永久有效，惟自費申請補發／加發成績單或證書有 2 年期限；各計畫或申請單位對成績採認年限與聽說讀寫要求不同，申請前需確認可用性並妥善保存正本。',
         prepChecklist: '',
         subtasks: [
           { text: '妥善保存全民英檢中高級證書正本與成績單', done: true }
@@ -843,16 +841,16 @@ function createDefaultData() {
       {
         id: 'g-short-1',
         phase: 'short',
-        title: '課餘補習英文與檢定規劃（TOEIC 階段檢核 → 海外護理英檢）',
+        title: '課餘英文進修與檢定規劃（TOEIC 階段檢核 → 海外護理英檢）',
         date: '2027-03-31',
         completed: false,
         remind60: true,
-        description: '課餘補習英文不只為了校內申請，最終目的是出國擔任護理師（澳洲／美國）。規劃多益（TOEIC）等階段檢核，以及未來出國所需的雅思 IELTS Academic、OET、托福 TOEFL iBT 或 PTE Academic 等測驗與達標分數（留意國際檢定成績效期與各科門檻，依目標國家最新規定為準）。',
-        prepChecklist: '確認課餘英文補習班課程與每週讀書時段、核對 GEPT B2 校內採認規定、安排多益（TOEIC）階段測驗與海外檢定目標路線。',
+        description: '結合校內外需求與長遠海外護理師職涯目標（澳洲／美國），建立課餘英文進修節奏，規劃多益（TOEIC）階段檢核，並銜接雅思 IELTS Academic、OET、托福 TOEFL iBT 或 PTE Academic 等海外檢定目標（依目標國家最新規定留意成績效期與各科門檻）。',
+        prepChecklist: '確認課餘英文課程與每週讀書時段、核對 GEPT B2 校內採認規範、安排多益（TOEIC）階段測驗與海外檢定路線。',
         subtasks: [
-          { text: '選定課餘英文補習班並建立每週學習計畫', done: false },
-          { text: '確認 GEPT B2 證書正本保存與各申請單位採認規範', done: false },
-          { text: '完成多益（TOEIC）階段性檢核並規劃 IELTS/OET/TOEFL/PTE 路線', done: false }
+          { text: '確立課餘英文進修安排與每週讀書計畫', done: false },
+          { text: '確認 GEPT B2 正本保存與各申請單位採認規定', done: false },
+          { text: '完成多益（TOEIC）階段性檢核並規劃海外英檢路徑', done: false }
         ]
       },
       {
@@ -862,8 +860,8 @@ function createDefaultData() {
         date: '2027-11-26',
         completed: false,
         remind60: true,
-        description: '依校內甄選慣例約每年 11 月下旬至 12 月初收件，設定每年 9 月中下旬（提前約 60 天）提醒確認當年度簡章與準備資料。',
-        prepChecklist: '確認當年度校內學海築夢簡章、準備書面資料、申請歷年成績單、檢附語文證明與確認 GEPT B2／英檢採認規定（含效期與聽說讀寫要求）。',
+        description: '依校內甄選慣例約每年 11 月下旬至 12 月初收件，設定每年 9 月中下旬（提前約 60 天）提醒確認當年度簡章與準備書面資料。',
+        prepChecklist: '確認當年度校內學海築夢簡章、撰寫申請計畫與書面資料、申請歷年成績單、檢附語文證明並確認 GEPT B2／英檢採認規定（含效期與聽說讀寫要求）。',
         subtasks: [
           { text: '9 月中下旬確認當年度學海築夢官方簡章與收件日期', done: false },
           { text: '備妥歷年成績單、書面資料與英檢採認證明', done: false }
@@ -872,26 +870,26 @@ function createDefaultData() {
       {
         id: 'g-short-3',
         phase: 'short',
-        title: '「大專優秀青年」選拔（學生會會長事蹟與資料彙整）',
+        title: '「大專優秀青年」選拔（公共事務歷練與事蹟彙整）',
         date: '2027-11-22',
         completed: false,
         remind60: true,
-        description: '依校內評選慣例約每年 11 月至 12 月上旬辦理，設定每年 9 月中下旬（提前約 60 天）提醒整理學生會會長政績與相關證明。',
-        prepChecklist: '整理學生會會長政績、校內外活動與服務事蹟、成績／操行證明，並完成書面資料與評選簡報。',
+        description: '依校內評選慣例約每年 11 月至 12 月上旬辦理，設定每年 9 月中下旬（提前約 60 天）提醒整理校內外公共服務、領導歷練與相關證明。',
+        prepChecklist: '彙整校內自治與公共服務事蹟、活動企劃與執行成效、成績／操行證明，並完成書面資料與評選簡報。',
         subtasks: [
-          { text: '9 月中下旬彙整學生會會長政績、活動與服務事蹟', done: false },
-          { text: '準備成績／操行證明、書面資料與簡報', done: false }
+          { text: '9 月中下旬彙整校內自治與公共服務事蹟、活動成果', done: false },
+          { text: '準備成績／操行證明、書面資料與評選簡報', done: false }
         ]
       },
       {
         id: 'g-short-4',
         phase: 'short',
-        title: '成績達標與「護理產學攜手合作計畫」（國北護／長庚科大）',
+        title: '成績達標檢核與「護理產學攜手合作計畫」（國北護／長庚科大）',
         date: '2028-10-15',
         completed: false,
         remind60: true,
-        description: '將「每學期學業、實習、操行達 80 分以上並可如期畢業」設為核心門檻。五專應屆申請多在 10 月中旬前，設定每年 8 月中旬（提前約 60 天）提醒檢核。',
-        prepChecklist: '檢核每學期學業、實習、操行是否達 80 分以上與如期畢業資格；確認「國立臺北護理健康大學（國北護）」或「長庚科技大學」合作醫院資格與書面資料。',
+        description: '將「每學期學業、實習、操行達 80 分以上並可如期畢業」設為核心指標。五專應屆申請多在 10 月中旬前，設定每年 8 月中旬（提前約 60 天）提醒檢核。',
+        prepChecklist: '檢核各學期學業、實習、操行是否達 80 分以上與如期畢業資格；確認「國立臺北護理健康大學（國北護）」或「長庚科技大學」合作醫院資格與書面資料。',
         subtasks: [
           { text: '8 月中旬檢核各學期學業、實習、操行是否均達 80 分門檻', done: false },
           { text: '確認國北護或長庚科大合作醫院資格、簡章與書面資料', done: false }
@@ -904,12 +902,12 @@ function createDefaultData() {
         date: '2031-06-30',
         completed: false,
         remind60: true,
-        description: '2029 年（117 學年度）五專畢業後考取台灣護理師執照，就讀國北護或長庚二技，並在台灣臨床工作 2～3 年累積經驗，同時準備海外護理所需英文檢定與執照／註冊條件。',
+        description: '2029 年（117 學年度）五專畢業後考取台灣護理師執照，升讀國北護或長庚二技，並於台灣臨床執業 2～3 年累積專科與臨床實務經驗，同步推進海外護理英檢與執照註冊準備。',
         prepChecklist: '確認五專畢業與台灣護理師執照取得進度、國北護／長庚二技修業與台灣臨床 2～3 年年資紀錄，並同步推進英文檢定與海外註冊條件。',
         subtasks: [
           { text: '2029 年五專畢業並考取台灣護理師執照', done: false },
-          { text: '就讀國北護或長庚二技並完成學業', done: false },
-          { text: '於台灣臨床工作 2～3 年累積經驗並準備海外英檢與註冊條件', done: false }
+          { text: '升讀國北護或長庚二技並完成學業', done: false },
+          { text: '於台灣臨床執業 2～3 年累積經驗並準備海外英檢與註冊條件', done: false }
         ]
       },
       {
@@ -947,13 +945,13 @@ function createDefaultData() {
         schedule: '約每年 11 月下旬至 12 月初收件（每年 9 月中下旬提前約 60 天提醒）',
         criteria: '依當年度簡章檢核學業成績、書面資料、歷年成績單、語文證明與英檢採認規定。',
         status: '準備中',
-        notes: '已考取 GEPT 中高級（2025），申請前需確認證書／成績單採認年限與聽說讀寫要求，並妥善保存正本。'
+        notes: '已通過 GEPT 中高級（2025），申請前需確認證書／成績單採認年限與聽說讀寫要求，並妥善保存正本。'
       },
       {
         id: 'prog-coop',
         name: '護理產學攜手合作計畫（國北護／長庚科大）',
         schedule: '五專應屆申請多在 10 月中旬前（每年 8 月中旬提前約 60 天提醒）',
-        criteria: '每學期學業、實習、操行達 80 分以上並可如期畢業為核心門檻；合作醫院資格依當年度簡章。',
+        criteria: '每學期學業、實習、操行達 80 分以上並可如期畢業為核心指標；合作醫院資格依當年度簡章。',
         status: '準備中',
         notes: '持續追蹤 10 學期成績是否達 80 分門檻，並確認國北護或長庚科大合作醫院資格與書面資料。'
       },
@@ -961,16 +959,16 @@ function createDefaultData() {
         id: 'prog-excellent-youth',
         name: '「大專優秀青年」選拔',
         schedule: '約每年 11 月至 12 月上旬評選（每年 9 月中下旬提前約 60 天提醒）',
-        criteria: '彙整學生會會長政績、活動與服務事蹟、成績／操行證明與書面／簡報資料。',
+        criteria: '彙整校內自治與公共服務事蹟、活動成果、成績／操行證明與書面／簡報資料。',
         status: '準備中',
-        notes: '現任學生會會長，持續留存活動企劃、成果紀錄與服務事蹟。'
+        notes: '持續留存校內公共服務企劃、執行成效與團隊領導紀錄。'
       }
     ],
     englishExams: [
       {
         id: 'exam-gept',
         name: '全民英檢中高級（GEPT B2）',
-        purpose: '專二（2025）已考取｜證書永久有效，自費補發／加發限 2 年',
+        purpose: '專二（2025）通過｜證書永久有效，自費補發／加發限 2 年',
         achieved: true,
         targetScore: '中高級通過（已達成）',
         currentStatus: '證書永久有效・補發／加發限 2 年',
@@ -978,12 +976,12 @@ function createDefaultData() {
       },
       {
         id: 'exam-toeic-prep',
-        name: '課餘補習英文＆多益（TOEIC）階段檢核',
+        name: '課餘英文進修＆多益（TOEIC）階段檢核',
         purpose: '五專階段英語能力檢核與長遠海外護理基礎',
         achieved: false,
         targetScore: 'TOEIC 階段檢核目標（持續推進）',
-        currentStatus: '規劃課餘補習班與每週學習計畫',
-        notes: '不只是為了校內申請，最終目的是出國擔任護理師（澳洲／美國）。'
+        currentStatus: '規劃課餘進修課程與每週讀書節奏',
+        notes: '兼顧校內申請與未來澳洲／美國海外護理師職涯準備。'
       },
       {
         id: 'exam-overseas',
@@ -1040,7 +1038,6 @@ createApp({
     const calMonth = ref(12);
     const toastMsg = ref('');
 
-    // 雲端同步狀態
     const currentUser = ref(null);
     const syncStatusText = ref('本機快取');
     let unsubscribeCloud = null;
@@ -1120,7 +1117,7 @@ createApp({
       }
       try {
         await bridge.loginGoogle();
-        showToast('Google 登入成功，已開始雲端同步');
+        showToast('Google 登入成功，已啟用雲端同步');
       } catch (err) {
         showToast('Google 登入未完成或被取消');
       }
@@ -1513,7 +1510,7 @@ createApp({
           `UID:${g.id}-deadline@nursing-planner`,
           `DTSTART;VALUE=DATE:${toICSDate(g.date)}`,
           `SUMMARY:【目標截止日】${escapeICS(g.title)}`,
-          `DESCRIPTION:${escapeICS(g.description + (g.prepChecklist ? '\n準備事項：' + g.prepChecklist : ''))}`,
+          `DESCRIPTION:${escapeICS(g.description + (g.prepChecklist ? '\n準備重點：' + g.prepChecklist : ''))}`,
           'END:VEVENT'
         );
         if (g.remind60) {
@@ -1574,14 +1571,14 @@ createApp({
     function copySummaryForMom() {
       const lines = [];
       lines.push('【護理與人生職涯規劃摘要】');
-      lines.push(`基準日期：${simDate.value}｜耕莘護專護理科 113 級（現專三・學生會會長）`);
+      lines.push(`基準日期：${simDate.value}｜耕莘護專護理科 113 級（2024–2033 職涯藍圖）`);
       lines.push('');
 
-      lines.push('🔔 近期 60 天內提醒：');
+      lines.push('🔔 近期 60 天關鍵提醒：');
       if (upcomingAlerts.value.length) {
         upcomingAlerts.value.forEach(a => {
-          lines.push(`- ${a.title}（目標日 ${a.date}，剩 ${a.daysLeft} 天）`);
-          if (a.prepChecklist) lines.push(`  準備事項：${a.prepChecklist}`);
+          lines.push(`- ${a.title}（目標日 ${a.date}，距今 ${a.daysLeft} 天）`);
+          if (a.prepChecklist) lines.push(`  準備重點：${a.prepChecklist}`);
         });
       } else {
         lines.push('- 目前 60 天內無迫近截止項目。');
@@ -1602,13 +1599,13 @@ createApp({
       }
       lines.push('');
 
-      lines.push('🏅 各計畫與英文檢定進度：');
+      lines.push('🏅 各申請計畫與英文檢定進度：');
       data.programs.forEach(p => lines.push(`- ${p.name}：${p.status}`));
       data.englishExams.forEach(e => lines.push(`- ${e.name}：${e.achieved ? '已取得' : '規劃中'}（${e.currentStatus}）`));
       lines.push('');
       lines.push('※ 實際時程、資格條件與採認標準需依當年度校內公告、教育部及各國主管機關官方簡章為準。');
 
-      copyText(lines.join('\n'), '已複製規劃摘要給媽媽！');
+      copyText(lines.join('\n'), '已複製規劃摘要！');
     }
 
     function copyText(text, msg) {
