@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    // 配置 Tailwind 醫療藍綠色系與字體
     tailwind.config = {
       theme: {
         extend: {
@@ -65,12 +64,12 @@
     </div>
   </div>
 
-  <!-- 媽媽唯讀鎖定模式提示條 -->
+  <!-- 唯讀鎖定模式提示條 -->
   <div v-if="isLockedViewer" class="bg-teal-800 text-white px-4 py-2 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="px-2.5 py-0.5 rounded-full bg-teal-600 font-semibold">👩‍👧 媽媽專屬唯讀檢視模式</span>
-        <span>透過分享連結檢視最新規劃快照，所有項目皆已鎖定（免登入、免密碼、無法編輯）。</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-teal-600 font-semibold">👩‍👧 唯讀檢視模式</span>
+        <span>透過分享或檢視連結瀏覽目前規劃快照，所有項目皆已鎖定（無法編輯、不寫入雲端）。</span>
       </div>
       <span class="text-teal-200 text-xs">唯讀模式</span>
     </div>
@@ -96,8 +95,29 @@
         </div>
       </div>
 
-      <!-- 模式切換與操作按鈕列 -->
+      <!-- 模式切換、Google 登入與操作按鈕列 -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Google 帳號與雲端同步狀態 -->
+        <template v-if="!isLockedViewer">
+          <div v-if="currentUser" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <span class="font-semibold truncate max-w-[160px]">☁️ {{ currentUser.displayName || currentUser.email }}</span>
+            <span class="text-emerald-700">（{{ syncStatusText }}）</span>
+            <button
+              @click="handleLogoutGoogle"
+              class="px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-medium transition"
+            >
+              登出
+            </button>
+          </div>
+          <button
+            v-else
+            @click="handleLoginGoogle"
+            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5"
+          >
+            <span>🔐 Google 登入同步</span>
+          </button>
+        </template>
+
         <!-- 非鎖定分享連結時，可手動切換編輯模式與媽媽唯讀預覽 -->
         <div v-if="!isLockedViewer" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
           <button
@@ -338,7 +358,6 @@
                       <strong>準備事項：</strong>{{ goal.prepChecklist }}
                     </p>
 
-                    <!-- 子任務 -->
                     <div v-if="goal.subtasks && goal.subtasks.length" class="mt-3 space-y-1.5 pl-1">
                       <label v-for="(st, idx) in goal.subtasks" :key="idx" class="flex items-center gap-2 text-xs text-slate-700">
                         <input
@@ -448,7 +467,6 @@
 
     <!-- ================= 2. 完整 10 學期歷年成績追蹤 ================= -->
     <section v-if="activeMainTab === 'grades'" class="space-y-4">
-      <!-- 說明提示卡 -->
       <div class="card p-4 bg-cyan-50/70 border-cyan-200 text-sm text-cyan-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="font-bold text-cyan-900">📊 10 學期歷年成績追蹤（113上 專一上 ～ 117下 專五下）</div>
@@ -465,7 +483,6 @@
         </button>
       </div>
 
-      <!-- 歷年平均摘要卡 -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="card p-4">
           <div class="text-xs text-slate-500">學業成績歷年總平均（已輸入 {{ gradeStats.academic.count }} 學期）</div>
@@ -496,7 +513,6 @@
         </div>
       </div>
 
-      <!-- 10 學期成績表格 -->
       <div class="card overflow-hidden">
         <div class="overflow-x-auto scrollbar-thin">
           <table class="w-full text-sm text-left">
@@ -516,7 +532,6 @@
                   <span v-if="sem.id === '115-1'" class="ml-1.5 text-xs px-2 py-0.5 rounded bg-teal-100 text-teal-800">現況</span>
                 </td>
 
-                <!-- 學業 -->
                 <td class="px-4 py-2.5">
                   <template v-if="!isReadOnly">
                     <input
@@ -534,7 +549,6 @@
                   </template>
                 </td>
 
-                <!-- 實習 -->
                 <td class="px-4 py-2.5">
                   <template v-if="!isReadOnly">
                     <input
@@ -552,7 +566,6 @@
                   </template>
                 </td>
 
-                <!-- 操行 -->
                 <td class="px-4 py-2.5">
                   <template v-if="!isReadOnly">
                     <input
@@ -570,7 +583,6 @@
                   </template>
                 </td>
 
-                <!-- 80 分狀態 -->
                 <td class="px-4 py-2.5 text-center">
                   <span class="text-xs px-2.5 py-1 rounded-full font-semibold" :class="semesterStatus(sem).cls">
                     {{ semesterStatus(sem).text }}
@@ -777,7 +789,7 @@
         <button @click="showShareModal = false" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        此連結以 URL 參數（<code>?mode=mom</code>）與壓縮狀態（<code>#share=...</code>）封裝目前規劃快照，開啟後自動鎖定唯讀模式，免登入、免密碼且無法編輯。
+        此連結以 URL 參數（<code>?role=viewer</code>）與壓縮狀態（<code>#share=...</code>）封裝目前規劃快照，開啟後自動鎖定唯讀模式，免登入、免密碼且無法編輯。
       </p>
       <textarea readonly :value="generatedMomUrl" rows="4" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono break-all"></textarea>
       <div class="flex justify-end gap-2">
@@ -801,15 +813,9 @@ const { createApp, ref, reactive, computed, watch, onMounted } = Vue;
 
 const STORAGE_KEY = 'ctcn_nursing_career_planner_2024_2033_v1';
 
-/**
- * 建立預設規劃資料：
- * - 10 學期成績（113上 ～ 117下）全部預設為 null，不填入任何假分數
- * - 涵蓋已完成里程碑、短期目標（提前60天提醒）、中期目標與長期目標
- */
 function createDefaultData() {
   return {
     goals: [
-      // 已完成里程碑 (2024–2025)
       {
         id: 'g-done-1',
         phase: 'done',
@@ -834,7 +840,6 @@ function createDefaultData() {
           { text: '妥善保存全民英檢中高級證書正本與成績單', done: true }
         ]
       },
-      // 短期目標 (115~117 學年度／專三～專五，2026–2029)
       {
         id: 'g-short-1',
         phase: 'short',
@@ -892,7 +897,6 @@ function createDefaultData() {
           { text: '確認國北護或長庚科大合作醫院資格、簡章與書面資料', done: false }
         ]
       },
-      // 中期目標 (2029 年五專畢業後～約 2032 年)
       {
         id: 'g-mid-1',
         phase: 'mid',
@@ -908,7 +912,6 @@ function createDefaultData() {
           { text: '於台灣臨床工作 2～3 年累積經驗並準備海外英檢與註冊條件', done: false }
         ]
       },
-      // 長期目標 (約 2032 年後)
       {
         id: 'g-long-1',
         phase: 'long',
@@ -925,7 +928,6 @@ function createDefaultData() {
         ]
       }
     ],
-    // 完整 10 學期（113上 ～ 117下）：預設全部為 null，絕不填入假分數
     grades: [
       { id: '113-1', label: '113上 專一上', academic: null, practicum: null, conduct: null },
       { id: '113-2', label: '113下 專一下', academic: null, practicum: null, conduct: null },
@@ -996,7 +998,6 @@ function createDefaultData() {
   };
 }
 
-// UTF-8 安全 Base64 編碼與解碼（供媽媽唯讀分享連結使用）
 function encodeShareState(obj) {
   const json = JSON.stringify(obj);
   const bytes = new TextEncoder().encode(json);
@@ -1019,6 +1020,14 @@ function decodeShareState(str) {
   }
 }
 
+function applyPlannerPayload(targetData, parsed) {
+  if (!parsed || typeof parsed !== 'object') return;
+  if (Array.isArray(parsed.goals)) targetData.goals = parsed.goals;
+  if (Array.isArray(parsed.grades)) targetData.grades = parsed.grades;
+  if (Array.isArray(parsed.programs)) targetData.programs = parsed.programs;
+  if (Array.isArray(parsed.englishExams)) targetData.englishExams = parsed.englishExams;
+}
+
 createApp({
   setup() {
     const data = reactive(createDefaultData());
@@ -1026,11 +1035,17 @@ createApp({
     const isLockedViewer = ref(false);
     const activeMainTab = ref('timeline');
     const timelineSubTab = ref('list');
-    // 預設模擬日期為 2026-12-15
     const simDate = ref('2026-12-15');
     const calYear = ref(2026);
     const calMonth = ref(12);
     const toastMsg = ref('');
+
+    // 雲端同步狀態
+    const currentUser = ref(null);
+    const syncStatusText = ref('本機快取');
+    let unsubscribeCloud = null;
+    let isApplyingCloudSnapshot = false;
+    let cloudSaveTimer = null;
 
     const showGoalModal = ref(false);
     const editingGoal = reactive({
@@ -1064,13 +1079,118 @@ createApp({
       setTimeout(() => { if (toastMsg.value === msg) toastMsg.value = ''; }, 2800);
     }
 
-    // 載入網址參數或 LocalStorage
+    function snapshotPayload() {
+      return {
+        goals: JSON.parse(JSON.stringify(data.goals)),
+        grades: JSON.parse(JSON.stringify(data.grades)),
+        programs: JSON.parse(JSON.stringify(data.programs)),
+        englishExams: JSON.parse(JSON.stringify(data.englishExams)),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function writeCloudNow(uid) {
+      const bridge = window.firebaseBridge;
+      if (!bridge || !uid || isReadOnly.value) return;
+      try {
+        syncStatusText.value = '同步中...';
+        const userDocRef = bridge.doc(bridge.db, 'users', uid);
+        await bridge.setDoc(userDocRef, snapshotPayload(), { merge: true });
+        syncStatusText.value = '已同步雲端';
+      } catch (err) {
+        syncStatusText.value = '同步失敗';
+        showToast('雲端同步失敗，請檢查 Firestore 規則或網路');
+      }
+    }
+
+    function scheduleCloudSync() {
+      if (!currentUser.value || isReadOnly.value || isApplyingCloudSnapshot) return;
+      syncStatusText.value = '待同步...';
+      if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        writeCloudNow(currentUser.value.uid);
+      }, 600);
+    }
+
+    async function handleLoginGoogle() {
+      const bridge = window.firebaseBridge;
+      if (!bridge || !bridge.loginGoogle) {
+        showToast('Firebase 尚未載入完成，請稍後再試');
+        return;
+      }
+      try {
+        await bridge.loginGoogle();
+        showToast('Google 登入成功，已開始雲端同步');
+      } catch (err) {
+        showToast('Google 登入未完成或被取消');
+      }
+    }
+
+    async function handleLogoutGoogle() {
+      const bridge = window.firebaseBridge;
+      if (!bridge || !bridge.logoutGoogle) return;
+      if (unsubscribeCloud) {
+        unsubscribeCloud();
+        unsubscribeCloud = null;
+      }
+      await bridge.logoutGoogle();
+      currentUser.value = null;
+      syncStatusText.value = '本機快取';
+      showToast('已登出 Google 帳號');
+    }
+
+    function bindFirebaseAuthAndSync() {
+      const bridge = window.firebaseBridge;
+      if (!bridge || !bridge.onAuthStateChanged) return;
+
+      bridge.onAuthStateChanged(async (user) => {
+        if (unsubscribeCloud) {
+          unsubscribeCloud();
+          unsubscribeCloud = null;
+        }
+        currentUser.value = user || null;
+
+        if (!user) {
+          syncStatusText.value = '本機快取';
+          return;
+        }
+
+        syncStatusText.value = '讀取雲端...';
+        const userDocRef = bridge.doc(bridge.db, 'users', user.uid);
+
+        try {
+          const snap = await bridge.getDoc(userDocRef);
+          if (snap.exists()) {
+            isApplyingCloudSnapshot = true;
+            applyPlannerPayload(data, snap.data());
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotPayload()));
+            setTimeout(() => { isApplyingCloudSnapshot = false; }, 100);
+          } else if (!isReadOnly.value) {
+            await bridge.setDoc(userDocRef, snapshotPayload(), { merge: true });
+          }
+          syncStatusText.value = '已同步雲端';
+
+          unsubscribeCloud = bridge.onSnapshot(userDocRef, (docSnap) => {
+            if (!docSnap.exists() || docSnap.metadata.hasPendingWrites) return;
+            isApplyingCloudSnapshot = true;
+            applyPlannerPayload(data, docSnap.data());
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotPayload()));
+            setTimeout(() => { isApplyingCloudSnapshot = false; }, 100);
+            syncStatusText.value = '已同步雲端';
+          });
+        } catch (err) {
+          syncStatusText.value = '雲端連線受限';
+        }
+      });
+    }
+
     onMounted(() => {
       const params = new URLSearchParams(window.location.search);
       const modeParam = params.get('mode') || params.get('role');
+      const bridgeViewer = Boolean(window.firebaseBridge && window.firebaseBridge.isViewerParam);
       const hash = window.location.hash || '';
 
-      if (modeParam === 'mom' || modeParam === 'viewer') {
+      if (modeParam === 'mom' || modeParam === 'viewer' || bridgeViewer) {
         isLockedViewer.value = true;
         viewMode.value = 'mom';
       }
@@ -1078,7 +1198,7 @@ createApp({
       if (hash.startsWith('#share=')) {
         const shared = decodeShareState(hash.slice(7));
         if (shared && shared.goals && shared.grades) {
-          Object.assign(data, shared);
+          applyPlannerPayload(data, shared);
           isLockedViewer.value = true;
           viewMode.value = 'mom';
           return;
@@ -1088,22 +1208,24 @@ createApp({
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
-          const parsed = JSON.parse(saved);
-          if (parsed.goals) data.goals = parsed.goals;
-          if (parsed.grades) data.grades = parsed.grades;
-          if (parsed.programs) data.programs = parsed.programs;
-          if (parsed.englishExams) data.englishExams = parsed.englishExams;
+          applyPlannerPayload(data, JSON.parse(saved));
         } catch (e) {}
+      }
+
+      if (window.firebaseBridge) {
+        bindFirebaseAuthAndSync();
+      } else {
+        window.addEventListener('firebase-bridge-ready', bindFirebaseAuthAndSync, { once: true });
       }
     });
 
     watch(data, (val) => {
-      if (!isLockedViewer.value) {
+      if (!isLockedViewer.value && !isApplyingCloudSnapshot) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(val));
+        scheduleCloudSync();
       }
     }, { deep: true });
 
-    // 日期計算輔助
     function parseDate(str) {
       const [y, m, d] = str.split('-').map(Number);
       return new Date(y, m - 1, d);
@@ -1123,7 +1245,6 @@ createApp({
       return Math.round((parseDate(toStr) - parseDate(fromStr)) / (1000 * 60 * 60 * 24));
     }
 
-    // 提前 60 天智慧提醒：比對 simDate 與目標截止日，篩選 60 天內未完成項目
     const upcomingAlerts = computed(() => {
       return data.goals
         .filter(g => !g.completed && g.remind60 && g.date)
@@ -1136,7 +1257,6 @@ createApp({
       simDate.value = '2026-12-15';
     }
 
-    // 目標操作
     function goalsByPhase(phaseId) {
       return data.goals.filter(g => g.phase === phaseId).sort((a, b) => a.date.localeCompare(b.date));
     }
@@ -1235,7 +1355,6 @@ createApp({
       showToast('已刪除目標');
     }
 
-    // 月份行事曆
     function shiftMonth(delta) {
       let m = calMonth.value + delta;
       let y = calYear.value;
@@ -1267,7 +1386,6 @@ createApp({
       return cells;
     });
 
-    // 10 學期成績處理：嚴格區分 null 與實際數值
     function updateGrade(sem, field, rawVal) {
       if (isReadOnly.value) return;
       const trimmed = String(rawVal).trim();
@@ -1379,7 +1497,6 @@ createApp({
       showToast(`已解析並更新 ${count} 筆學期成績`);
     }
 
-    // 匯出 .ics（含目標截止日與提前 60 天提醒事件）
     function exportICS() {
       const lines = [
         'BEGIN:VCALENDAR',
@@ -1418,7 +1535,6 @@ createApp({
       showToast('已匯出 .ics 行事曆檔');
     }
 
-    // JSON 備份與還原
     function exportJSON() {
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       triggerDownload(blob, `護理職涯規劃備份_${simDate.value}.json`);
@@ -1433,10 +1549,7 @@ createApp({
         try {
           const parsed = JSON.parse(ev.target.result);
           if (parsed.goals && parsed.grades) {
-            data.goals = parsed.goals;
-            data.grades = parsed.grades;
-            if (parsed.programs) data.programs = parsed.programs;
-            if (parsed.englishExams) data.englishExams = parsed.englishExams;
+            applyPlannerPayload(data, parsed);
             showToast('已成功還原 JSON 備份');
           } else {
             showToast('JSON 格式不符');
@@ -1449,17 +1562,15 @@ createApp({
       reader.readAsText(file, 'UTF-8');
     }
 
-    // 產生媽媽專屬唯讀連結
     function generateMomLink() {
       const base = window.location.origin === 'null'
         ? window.location.href.split('?')[0].split('#')[0]
         : `${window.location.origin}${window.location.pathname}`;
-      const encoded = encodeShareState(data);
-      generatedMomUrl.value = `${base}?mode=mom#share=${encoded}`;
+      const encoded = encodeShareState(snapshotPayload());
+      generatedMomUrl.value = `${base}?role=viewer#share=${encoded}`;
       showShareModal.value = true;
     }
 
-    // 一鍵複製規劃摘要給媽媽（只列出已填寫實際分數的學期、近期 60 天提醒與各計畫進度）
     function copySummaryForMom() {
       const lines = [];
       lines.push('【護理與人生職涯規劃摘要】');
@@ -1535,6 +1646,7 @@ createApp({
       data, viewMode, isLockedViewer, isReadOnly,
       activeMainTab, timelineSubTab, mainTabs, phaseOrder, yearsRange,
       simDate, calYear, calMonth, calendarCells, upcomingAlerts,
+      currentUser, syncStatusText, handleLoginGoogle, handleLogoutGoogle,
       showGoalModal, editingGoal, showImportModal, pasteGradeText,
       showShareModal, generatedMomUrl, toastMsg, gradeStats,
       resetSimDate, getPrepStartDate, goalsByPhase, goalsByYear,
@@ -1595,6 +1707,8 @@ createApp({
     setDoc,
     onSnapshot
   };
+
+  window.dispatchEvent(new Event("firebase-bridge-ready"));
 </script>
 </body>
 </html>
