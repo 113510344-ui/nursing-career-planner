@@ -1546,6 +1546,8 @@ createApp({
     };
   }
 }).mount('#app');
+</script>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import {
@@ -1578,11 +1580,9 @@ createApp({
   const db = getFirestore(app);
   const provider = new GoogleAuthProvider();
 
-  // 檢查是否為唯讀檢視模式（?role=viewer）
   const urlParams = new URLSearchParams(window.location.search);
-  const isViewerParam = urlParams.get("role") === "viewer";
+  const isViewerParam = urlParams.get("role") === "viewer" || urlParams.get("mode") === "mom";
 
-  // 暴露給既有 Vue 程式呼叫的輔助方法
   window.firebaseBridge = {
     auth,
     db,
