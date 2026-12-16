@@ -1546,6 +1546,55 @@ createApp({
     };
   }
 }).mount('#app');
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDlfa4k0Ydwd84v3uRKKkowea02REkv4EU",
+    authDomain: "heman-nursing-career-planner.firebaseapp.com",
+    projectId: "heman-nursing-career-planner",
+    storageBucket: "heman-nursing-career-planner.firebasestorage.app",
+    messagingSenderId: "328074693942",
+    appId: "1:328074693942:web:e00d2c86322175c89a7797",
+    measurementId: "G-KH88GJP76P"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // 檢查是否為唯讀檢視模式（?role=viewer）
+  const urlParams = new URLSearchParams(window.location.search);
+  const isViewerParam = urlParams.get("role") === "viewer";
+
+  // 暴露給既有 Vue 程式呼叫的輔助方法
+  window.firebaseBridge = {
+    auth,
+    db,
+    isViewerParam,
+    loginGoogle: () => signInWithPopup(auth, provider),
+    logoutGoogle: () => signOut(auth),
+    onAuthStateChanged: (cb) => onAuthStateChanged(auth, cb),
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  };
 </script>
 </body>
 </html>
